@@ -1,0 +1,1 @@
+Project Prokyon is still in beta development. As code is released, feel free to report issues and bugs in the Issues tab. Check out our [website](www.phoenixsquadron.concordiashanghai.org) for our other projects and a media repository for Project Prokyon as testing begins!
