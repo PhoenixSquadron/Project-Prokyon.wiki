@@ -58,23 +58,35 @@ MAKE SURE TO INSTALL 6.3
 
 Install foonathan memory:
 > git clone https://github.com/eProsima/foonathan_memory_vendor.git
+
 > cd foonathan_memory_vendor
+
 > mkdir build && cd build
+
 > cmake ..
+
 > cmake --build . --target install
 
 Install Fast DDS:
 > git clone --recursive https://github.com/eProsima/Fast-DDS.git -b v2.0.2 ~/FastDDS-2.0.2
+
 > cd ~/FastDDS-2.0.2
+
 > mkdir build && cd build
+
 > cmake -DTHIRDPARTY=ON -DSECURITY=ON -DCOMPILE_EXAMPLES=ON -DPERFORMANCE_TESTS=ON
+
 > make -j$(nproc --all)
+
 > sudo make install
 
 Install Fast RTPS Gen:
 > git clone --recursive https://github.com/eProsima/Fast-DDS-Gen.git -b v1.0.4 ~/Fast-RTPS-Gen \
+
 >     && cd ~/Fast-RTPS-Gen \
+
 >     && gradle assemble \
+
 >     && sudo env "PATH=$PATH" gradle install
 
 
@@ -101,25 +113,37 @@ Create workspace directory
 
 Clone Pixhawk packages
 > git clone https://github.com/PX4/px4_ros_com.git ~/px4_ros_com_ros2/src/px4_ros_com
+
 > git clone https://github.com/PX4/px4_msgs.git ~/px4_ros_com_ros2/src/px4_msgs
+
 > git clone https://github.com/PX4/Firmware.git --recursive
+
 > cd Firmware
+
 > bash ./Tools/setup/ubuntu.sh
+
 > sudo reboot now
+
 > cd Firmware
+
 > make px4_sitl jmavsim
 
 Build workspace
 > cd ~/px4_ros_com_ros2/src/px4_ros_com/scripts
+
 > source build_ros2_workspace.bash
 
 ***
 Check installation
 
 > make px4_sitl_rtps gazebo
+
 > source ~/px4_ros_com_ros2/install/setup.bash
+
 > micrortps_agent -t UDP
+
 > source ~/px4_ros_com_ros2/install/setup.bash
+
 > ros2 launch px4_ros_com sensor_combined_listener.launch.py
 
 The bridge should print data on the terminal on which the listener python file was run
